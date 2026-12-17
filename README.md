@@ -1,16 +1,14 @@
 # What do Coca-Cola and PepsiCo worry about? Reading annual reports with AWS AI
 
-> ✏️ Everything marked ✏️ is a placeholder: replace it with your own numbers and findings after running the app, then delete the ✏️ notes.
-
 ## Team
 
 | Member | AWS user (CEU e-mail) | Owns |
 |---|---|---|
-| Navruzmo Khayolbekova | ✏️ `username@ceu.edu` | Textract, Comprehend, Bedrock (solo project) |
+| Navruzmo Khayolbekova | `khayolbekova_navruzm@student.ceu.edu` | Textract, Comprehend, Bedrock (solo project) |
 
 ## App
 
-✏️ https://YOUR-APP-NAME.streamlit.app
+https://khayolbekova-hw4.streamlit.app
 
 The app needs a login. The username and password are in the Moodle submission, not here.
 
@@ -26,7 +24,7 @@ Reading 300-page reports by hand doesn't scale. This app reads selected pages au
 
 - **Coca-Cola** Form 10-K for fiscal years 2023, 2024 and 2025: [SEC EDGAR filings (CIK 0000021344)](https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000021344&type=10-K&dateb=&owner=include&count=40)
 - **PepsiCo** Form 10-K for fiscal years 2023, 2024 and 2025: [SEC EDGAR filings (CIK 0000077476)](https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000077476&type=10-K&dateb=&owner=include&count=40)
-- Section analysed: **Item 1A, Risk Factors**, the first ✏️ 4 pages for every company and year, so each report contributes the same amount of text.
+- Section analysed: **Item 1A, Risk Factors**, the first 4 pages for every company and year, so each report contributes the same amount of text.
 - Each 10-K was saved as a PDF (EDGAR's HTML filing → *Print → Save as PDF*) and uploaded into the app. The PDFs themselves are not committed.
 - Output of the app: [`data/results.csv`](data/results.csv), one row per text chunk, and [`data/aws_calls.csv`](data/aws_calls.csv), the log of every AWS call.
 
@@ -44,42 +42,53 @@ The charts and tables below come from [`analysis.ipynb`](analysis.ipynb), which 
 
 ## Results
 
-✏️ Run: 2 companies × 3 years × ✏️ 4 pages = ✏️ 24 pages, which gave ✏️ N text chunks and ✏️ N successful AWS calls (Textract ✏️ N, Comprehend ✏️ N, Bedrock ✏️ N).
+Run: 2 companies × 3 years × 4 pages = 24 pages, which gave 24 text chunks and 96 successful AWS calls (Textract 24, Comprehend 48, Bedrock 24). All runs were made in the deployed app.
 
 ### 1. Tone: average sentiment by company and year
 
 ![Sentiment by year](charts/sentiment_by_year.png)
 
-✏️ One or two sentences: which company sounds more negative, and does it change over time? Risk-factor text is mostly "neutral" for Comprehend, so compare the *negative* score, not the label.
+Coca-Cola's risk factors sound more negative in 2023 and 2024 (average negative score 0.12 and 0.07, against PepsiCo's 0.01), but its tone softens steadily to 0.06 in 2025. PepsiCo moves the other way: almost no negative signal in 2023–2024, then a jump to 0.11 in 2025, overtaking Coca-Cola, driven by passages on product quality, safety and legal exposure.
 
 ### 2. Themes: what each company talks about
 
 ![Theme heatmap](charts/theme_heatmap.png)
 
-✏️ One or two sentences: which themes dominate for each company? Does health/sugar or pricing grow over time?
+Coca-Cola's risk pages are about the macro environment: currency and macroeconomy, regulation and trade, growth in emerging markets and supply-chain costs, with no chunk tagged health or sugar. PepsiCo's are about the consumer: the share of chunks on health, sugar and consumer trends rises from 33% (2023) to 50% (2024) and 67% (2025).
 
 ### 3. Top key phrases per company
 
-✏️ Paste the table from `charts/top_key_phrases.md` here.
+|   rank |   Coca-Cola mentions | Coca-Cola phrase      |   PepsiCo mentions | PepsiCo phrase          |
+|-------:|---------------------:|:----------------------|-------------------:|:------------------------|
+|      1 |                   17 | our products          |                 25 | our products            |
+|      2 |                   16 | our business          |                 24 | our business            |
+|      3 |                    7 | countries             |                  3 | our reputation          |
+|      4 |                    7 | our financial results |                  3 | the price               |
+|      5 |                    6 | our industry          |                  3 | an incident             |
+|      6 |                    5 | operations            |                  2 | december 30, 2023       |
+|      7 |                    4 | times                 |                  2 | time                    |
+|      8 |                    4 | our success           |                  1 | a competitive advantage |
+|      9 |                    3 | consumers             |                  1 | our culture             |
+|     10 |                    3 | 1934                  |                  1 | our ability             |
 
-✏️ One sentence: what do the phrases reveal (e.g. currency, bottlers, snacks vs. beverages)?
+Beyond the generic "our products" and "our business", Coca-Cola's phrases point outward to countries, the industry and financial results, while PepsiCo's point to reputation, price and incidents, matching its consumer- and product-safety focus.
 
 ## Conclusion
 
-✏️ 3–5 sentences answering the question: what each company emphasises, how its tone changed, and one business takeaway.
+Coca-Cola opens its risk factors with the world around it: inflation, geopolitics, trade rules, emerging markets and commodity costs, and its tone became gradually less negative from 2023 to 2025. PepsiCo opens with its consumers: changing health and nutrition preferences, product quality and reputation, and this focus grows every year. PepsiCo's tone was neutral in 2023–2024 but turned noticeably more negative in 2025. The takeaway: for an investor, Coca-Cola's main exposure reads as macro and currency risk, while PepsiCo's reads as demand risk from health trends and product-safety incidents, which its snacks-heavy portfolio makes more pressing.
 
-**Limitations:** only ✏️ 4 pages per report were analysed; Comprehend's sentiment model is trained on general text, not financial filings; Bedrock theme tags come from a small model and were spot-checked, not fully validated.
+**Limitations:** only 4 pages per report (3–6 text chunks each, so one chunk can move a yearly average a lot) were analysed; Comprehend's sentiment model is trained on general text, not financial filings; Bedrock theme tags come from a small model and were spot-checked, not fully validated.
 
 ## Costs
 
-Estimated from the app's call log (`data/aws_calls.csv`) and AWS list prices, including testing and trial runs:
+Estimated from the app's call log (`data/aws_calls.csv`) and AWS list prices. These are all the AWS calls made with the homework key:
 
 | Service | Usage | Estimated cost |
 |---|---|---|
-| Textract | ✏️ ~30 pages × $0.0015 | ✏️ $0.05 |
-| Comprehend | ✏️ ~90 requests × ~45 units × $0.0001 | ✏️ $0.40 |
-| Bedrock (Nova Lite) | ✏️ ~45 calls × ~1,200 tokens | ✏️ $0.01 |
-| **Total** | | **✏️ ~$0.46 (under $5)** |
+| Textract | 24 pages × $0.0015 | $0.036 |
+| Comprehend | 48 requests (24 sentiment + 24 key phrases) | $0.151 |
+| Bedrock (Nova Lite) | 24 `converse` calls | $0.001 |
+| **Total** | 96 calls | **$0.19 (under $5)** |
 
 ## Repository
 
