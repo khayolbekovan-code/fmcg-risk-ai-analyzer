@@ -88,7 +88,7 @@ Estimated from the app's call log (`data/aws_calls.csv`) and AWS list prices. Th
 | Textract | 24 pages × $0.0015 | $0.036 |
 | Comprehend | 48 requests (24 sentiment + 24 key phrases) | $0.151 |
 | Bedrock (Nova Lite) | 24 `converse` calls | $0.001 |
-| **Total** | 96 calls | **$0.19 (under $5)** |
+| **Total** | 96 calls | **$0.19** |
 
 ## Repository
 
